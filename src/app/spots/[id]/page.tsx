@@ -13,6 +13,7 @@ import ScoreBadge from "@/components/ScoreBadge";
 import ScorePanel from "@/components/ScorePanel";
 import SpotEmbedMapLazy from "@/components/SpotEmbedMapLazy";
 import PilgrimageManners from "@/components/PilgrimageManners";
+import ReportDialog from "@/components/ReportDialog";
 import T from "@/components/i18n/T";
 import { deriveSpotCautionKey } from "@/lib/spot-caution";
 import SpotImagePanel from "@/components/SpotImagePanel";
@@ -197,6 +198,9 @@ export default async function SpotDetailPage({ params }: SpotDetailPageProps) {
 
       {/* ── 聖地巡礼のマナー ── */}
       <PilgrimageManners cautionKey={deriveSpotCautionKey(spot.location_name)} />
+      <div className="px-4 flex justify-end">
+        <ReportDialog spotId={spot.id} />
+      </div>
 
       {/* ── 写真 ── */}
       <section className="px-4 mt-8">
