@@ -14,6 +14,7 @@ import ScorePanel from "@/components/ScorePanel";
 import SpotEmbedMapLazy from "@/components/SpotEmbedMapLazy";
 import PilgrimageManners from "@/components/PilgrimageManners";
 import ReportDialog from "@/components/ReportDialog";
+import AdUnit from "@/components/AdUnit";
 import T from "@/components/i18n/T";
 import { deriveSpotCautionKey } from "@/lib/spot-caution";
 import SpotImagePanel from "@/components/SpotImagePanel";
@@ -239,6 +240,11 @@ export default async function SpotDetailPage({ params }: SpotDetailPageProps) {
           )}
         </div>
       </section>
+
+      {/* ── 広告（記事下） ── */}
+      <div className="px-4 pb-6">
+        <AdUnit slot="1234567890" className="min-h-[1px]" />
+      </div>
     </div>
   );
 }

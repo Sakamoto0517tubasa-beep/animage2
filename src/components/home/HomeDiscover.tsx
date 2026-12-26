@@ -7,6 +7,7 @@ import HomeSpotCard from "@/components/home/HomeSpotCard";
 import type { SpotCard } from "@/lib/spot-cards";
 import type { AnimeEntry } from "@/lib/anime";
 import HomeBannerClient from "@/components/home/HomeBannerClient";
+import SiteFooter from "@/components/SiteFooter";
 import { useT } from "@/components/i18n/LanguageProvider";
 
 // ── セクションヘッダー ──
@@ -162,6 +163,8 @@ export default function HomeDiscover({
           </div>
         ))}
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

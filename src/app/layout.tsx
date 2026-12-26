@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Cinzel, Geist, Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -9,6 +10,7 @@ import { cn } from "@/lib/utils";
 import "./globals.css";
 
 const GA_ID = "G-0NYV0BKFJ2";
+const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -84,6 +86,15 @@ export default function RootLayout({
         </LanguageProvider>
         <PWAProvider />
         <Analytics />
+        {ADSENSE_CLIENT && (
+          <Script
+            id="adsbygoogle-init"
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+            strategy="afterInteractive"
+            crossOrigin="anonymous"
+          />
+        )}
       </body>
       <GoogleAnalytics gaId={GA_ID} />
     </html>
